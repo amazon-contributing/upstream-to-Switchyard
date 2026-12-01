@@ -390,6 +390,8 @@
       
         
       
+        
+      
     
     
     
@@ -691,6 +693,95 @@
     
   
     NeMo Relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/oci_generative_ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCI Generative AI
   
 
     
@@ -2978,10 +3069,8 @@ signals are ambiguous and no classifier verdict is available.</p>
 <p>Both pickers read the same signals; only the default tier differs.</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>capable_first</code> is experimental</p>
-<p>Every published threshold and routing result comes from <code>efficient_first</code>
-runs. <code>capable_first</code> works and the server accepts it, but it has not been
-benchmarked, so there are no calibrated thresholds for it and no measured
-accuracy or cost figures to set expectations against. The server logs a
+<p>The <a href="../../benchmarks/#swe-atlas-qna">SWE-Atlas-QnA results</a> report accuracy and cost
+savings for <code>capable_first</code>. It has no calibrated threshold. The server logs a
 warning at startup when a route selects it. Use <code>efficient_first</code> unless you
 are running your own calibration. See
 <a href="#reachable-scores-per-picker">Reachable scores per picker</a> for what a
@@ -3049,7 +3138,7 @@ These are the ones that matter when you choose a threshold:</p>
 the capable side stays below 0.46. An error in the window removes the
 clean-production bonus, so with a hard error the efficient side reaches at most
 0.24. The unit test <code>scorer_ceilings_match_the_documented_values</code> in
-<a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/d3e1df3c1bf5d423763feab90e2ce42cef4e0903/crates/libsy/src/algorithms/util/stage.rs"><code>crates/libsy/src/algorithms/util/stage.rs</code></a>
+<a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/0bf72841f4455865d25397b3479be15afaf9af8d/crates/libsy/src/algorithms/util/stage.rs"><code>crates/libsy/src/algorithms/util/stage.rs</code></a>
 pins these values, so a change to the scorer fails CI until this table is
 updated.</p>
 <h3 id="reachable-scores-per-picker">Reachable scores per picker<a class="headerlink" href="#reachable-scores-per-picker" title="Permanent link">&para;</a></h3>
@@ -3284,6 +3373,11 @@ required columns.</p>
 <td><code>classifier.recent_turn_window</code></td>
 <td>unset</td>
 <td>Trailing messages the judge sees after the opening task. A different unit from the route's <code>recent_turn_window</code>, which counts tool results.</td>
+</tr>
+<tr>
+<td><code>classifier.judge_max_images</code></td>
+<td>unset</td>
+<td>Limits images attached to the latest user instruction message. Unset keeps them; <code>0</code> omits them from the judge input; a positive limit rejects excess. Earlier messages, tool screenshots, and the answer request are unchanged.</td>
 </tr>
 <tr>
 <td><code>classifier.prompt</code></td>
