@@ -30,14 +30,14 @@
 <a href=#30 id=30 data-nosnippet>30</a>    Algorithm, AnswerSummary, Call, CallDecision, LibsyError, OutcomeMetadata, <span class="prelude-ty">Result</span>,
 <a href=#31 id=31 data-nosnippet>31</a>    RoutingOutcome, RuntimeModels, drive, prepend_system_prompt,
 <a href=#32 id=32 data-nosnippet>32</a>};
-<a href=#33 id=33 data-nosnippet>33</a><span class="kw">use </span>switchyard_protocol::{
-<a href=#34 id=34 data-nosnippet>34</a>    AggLlmResponse, LlmClientError, LlmResponse, LlmResponseChunk, LlmResponseStream, Message,
-<a href=#35 id=35 data-nosnippet>35</a>    ModelId, Request, Response, ResponseAccumulator, RoutedDecisionClient, RoutedLlmClient,
-<a href=#36 id=36 data-nosnippet>36</a>    RoutingFallbackReason, Usage, WireFormat,
-<a href=#37 id=37 data-nosnippet>37</a>};
-<a href=#38 id=38 data-nosnippet>38</a><span class="kw">use </span>switchyard_translation::prepare_request_for_target;
-<a href=#39 id=39 data-nosnippet>39</a>
-<a href=#40 id=40 data-nosnippet>40</a><span class="kw">use </span><span class="kw">crate</span>::observation::{ModelCallObservation, RunObservation, RunObserver};
+<a href=#33 id=33 data-nosnippet>33</a><span class="kw">use </span>switchyard_observability::{ModelCallObservation, RunObservation, RunObserver};
+<a href=#34 id=34 data-nosnippet>34</a><span class="kw">use </span>switchyard_protocol::{
+<a href=#35 id=35 data-nosnippet>35</a>    AggLlmResponse, LlmClientError, LlmResponse, LlmResponseChunk, LlmResponseStream, Message,
+<a href=#36 id=36 data-nosnippet>36</a>    ModelId, Request, Response, ResponseAccumulator, RoutedDecisionClient, RoutedLlmClient,
+<a href=#37 id=37 data-nosnippet>37</a>    RoutingFallbackReason, Usage, WireFormat,
+<a href=#38 id=38 data-nosnippet>38</a>};
+<a href=#39 id=39 data-nosnippet>39</a><span class="kw">use </span>switchyard_translation::prepare_request_for_target;
+<a href=#40 id=40 data-nosnippet>40</a>
 <a href=#41 id=41 data-nosnippet>41</a><span class="kw">use crate</span>::{metrics, observability};
 <a href=#42 id=42 data-nosnippet>42</a>
 <a href=#43 id=43 data-nosnippet>43</a><span class="doccomment">/// Run one request to completion, serving every offloaded model call with `client`.
